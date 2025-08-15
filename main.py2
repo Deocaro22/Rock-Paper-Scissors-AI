@@ -1,0 +1,54 @@
+import random
+
+# Initialize move history
+user_history = []
+
+# Map numbers to moves
+moves = ["rock", "paper", "scissors"]
+
+def ai_choice():
+    """AI predicts the user's next move based on history and tries to counter it"""
+    if not user_history:
+        return random.choice(moves)
+    
+    # Count how many times each move has been chosen
+    move_counts = {move: user_history.count(move) for move in moves}
+    # Predict the user's next move as their most frequent past move
+    predicted_move = max(move_counts, key=move_counts.get)
+    
+    # AI chooses the move that beats the predicted move
+    if predicted_move == "rock":
+        return "paper"
+    elif predicted_move == "paper":
+        return "scissors"
+    else:
+        return "rock"
+
+def determine_winner(user, ai):
+    if user == ai:
+        return "Tie!"
+    elif (user == "rock" and ai == "scissors") or \
+         (user == "paper" and ai == "rock") or \
+         (user == "scissors" and ai == "paper"):
+        return "You win!"
+    else:
+        return "AI wins!"
+
+print("Welcome to Rock-Paper-Scissors AI Chatbot!")
+print("Type 'rock', 'paper', or 'scissors'. Type 'quit' to exit.")
+
+while True:
+    user_input = input("Your move: ").lower()
+    
+    if user_input == "quit":
+        print("Thanks for playing!")
+        break
+    if user_input not in moves:
+        print("Invalid move. Try again!")
+        continue
+    
+    user_history.append(user_input)
+    ai_move = ai_choice()
+    
+    print(f"AI chose: {ai_move}")
+    print(determine_winner(user_input, ai_move))
